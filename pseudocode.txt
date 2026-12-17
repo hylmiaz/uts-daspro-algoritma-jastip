@@ -1,0 +1,66 @@
+NAME        : HitungHargaFinalJastip
+GIVENS      : harga_barang, berat_barang, jumlah_barang, barang_bervolume_besar, barang_dicarikan
+RESULTS     : harga_final
+DEFINITION  : Menghitung harga final (dalam Rupiah) barang belanjaan jastip dari Jepang untuk pelanggan di Indonesia.
+------------------------------------
+METHOD      :
+
+DEKLARASI
+  // Konstanta
+  KURS                : integer = 110     // Rupiah/Yen
+  TARIF_BAGASI        : integer = 1300    // Yen/kg
+  TARIF_JASTIP        : real    = 0.20    // pelanggan menentukan barang dan toko
+  TARIF_JASTIP_CARI   : real    = 0.30    // jastip yang mencarikan barang
+
+  // Variabel Proses
+  ada_barang          : boolean = true    // bernilai true untuk melanjutkan loop
+  total_berat         : real    = 0       // gram
+  total_biaya_bagasi  : real    = 0       // Yen
+  total_harga         : real    = 0       // Yen
+
+  // Variabel Output
+  harga_final         : real              // Rupiah
+
+PROSES
+  While ada_barang:
+    // Input variabel barang
+    Input harga_barang            : real
+    Input berat_barang            : real
+    Input jumlah_barang           : real
+
+    // Mengecek apakah barang bervolume besar
+    Input barang_bervolume_besar  : boolean
+    If barang_bervolume_besar:
+      Set berat_barang = berat_barang * 2
+    EndIf
+
+    // Menambahkan berat barang ke total berat
+    Set total_berat = total_berat + berat_barang * jumlah_barang
+
+    // Menentukan biaya jastip pada barang
+    Input barang_dicarikan        : boolean
+    If barang_dicarikan:
+      Let biaya_jastip = TARIF_JASTIP_CARI
+    Else:
+      Let biaya_jastip = TARIF_JASTIP
+    EndIf
+
+    // Menambahkan harga barang dengan biaya jastip ke total harga
+    Set total_harga = total_harga + (harga_barang + harga_barang * biaya_jastip) * jumlah_barang
+
+    // Menanyakan apakah ada barang lain yang mau dimasukkan
+    Input ada_barang              : boolean
+  EndWhile
+
+  // Membulatkan total berat jika di bawah 1kg
+  If total_berat < 1000:
+    Set total_berat = 1000
+  EndIf
+
+  // Menghitung total biaya bagasi
+  Set total_biaya_bagasi = (total_berat / 1000) * TARIF_BAGASI
+
+  // Mengembalikan harga final
+  Set harga_final = (total_biaya_bagasi + total_harga) * KURS
+  
+  Output harga_final
