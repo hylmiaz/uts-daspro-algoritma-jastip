@@ -1,7 +1,8 @@
 # UJIAN TENGAH SEMESTER
 
-| Mata Kuliah    | Dasar Pemrograman            |
+|                |                              |
 | -------------- | ---------------------------- |
+| Mata Kuliah    | Dasar Pemrograman            |
 | Kelas          | TI104                        |
 | Prodi          | S1 PJJ Teknologi Informasi   |
 | Nama Mahasiswa | RAFA HYLMI AZZAMI            |
